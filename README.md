@@ -7,16 +7,17 @@ Aplicativo em **Flutter** para o descarte consciente e o recondicionamento de ap
 ### Já implementado
 
 - **Tela de login**: tela inicial do app, com campos de e-mail e senha e botão "Entrar" que leva à Home.
-- **Home**: painel com os contadores de aparelhos cadastrados, recuperados e descartados, e o menu "O que você deseja fazer?" com a navegação para as telas do app.
-- **Cadastro de dispositivo**: formulário com tipo de dispositivo, marca, modelo e estado de conservação (Funcionando, Precisa de reparo ou Sucata/Irrecuperável); ao finalizar, exibe a confirmação "Cadastro concluído!".
-- **Lista de dispositivos**: aparelhos cadastrados com tipo, modelo, status (Reuso, Em reparo ou Descartado) e data, com filtros por status.
+- **Home**: painel com os contadores de aparelhos cadastrados, recuperados e descartados calculados a partir da lista de dispositivos do app, e o menu "O que você deseja fazer?" com a navegação para as telas do app.
+- **Cadastro de dispositivo**: formulário com tipo de dispositivo (Celular, Notebook, Tablet ou Outro), marca, modelo e estado de conservação selecionável; valida os campos (não cadastra vazio, mostrando aviso) e, ao finalizar, adiciona o aparelho à lista do app e exibe a confirmação "Cadastro concluído!".
+- **Lista de dispositivos**: mostra a lista compartilhada do app (aparelhos de exemplo + os cadastrados na sessão), com tipo, marca e modelo, status (Reuso, Em reparo ou Descartado) e data de cadastro. Os filtros por status ainda são só visuais.
 - **Conteúdo offline**: guias educativos dentro do app — "Como usar o celular para gerar renda extra", "Apps úteis offline", "Noções básicas de tecnologia" e "Segurança digital".
-- **Navegação entre telas**: login, home, cadastro, dispositivos e conteúdo ligadas pela navegação do app.
+- **Pontos de coleta**: tela com lista fixa de pontos (nome, endereço e tipos aceitos), aberta pelo card "Pontos de coleta" da Home; os pontos atuais são de exemplo.
+- **Navegação entre telas**: login, home, cadastro, dispositivos, conteúdo e pontos de coleta ligadas pela navegação do app.
 
 ### Planejado
 
-- **Mapa de pontos de coleta**: a tela existe no projeto, mas ainda está como espaço reservado — o mapa com os pontos demarcados e a localização do usuário ainda não foram implementados.
-- **Salvar os cadastros em banco de dados (Firebase)**: previsto na documentação do projeto e nas aulas de Flutter & Firebase, mas o projeto ainda não tem a dependência nem a gravação dos dados — hoje o cadastro só exibe a confirmação e a lista é fixa.
+- **Mapa de pontos de coleta**: hoje a tela é uma lista fixa de pontos de exemplo — o mapa com os pontos demarcados e a localização do usuário ainda não foram implementados.
+- **Salvar os cadastros em banco de dados (Firebase)**: previsto na documentação do projeto e nas aulas de Flutter & Firebase, mas o projeto ainda não tem a dependência nem a gravação dos dados — hoje a lista fica só na memória do app e os cadastros novos somem ao fechá-lo.
 - **Autenticação de login**: a tela de login existe, mas ainda não valida e-mail e senha — o botão "Entrar" abre a Home direto.
 - **Notificação em tempo real, histórico de coletas, upload de fotos do equipamento e dashboard administrativo**: mapeados na documentação como débito técnico, fora do escopo do MVP.
 
@@ -32,25 +33,25 @@ Aplicativo em **Flutter** para o descarte consciente e o recondicionamento de ap
 ecocircuito/
 ├── lib/
 │   ├── main.dart                # ponto de entrada: abre o app na tela de Login
+│   ├── model/
+│   │   └── dispositivo.dart     # modelo do aparelho e lista compartilhada
 │   └── view/
 │       ├── login.dart           # tela de login
 │       ├── home.dart            # painel inicial com contadores e menu
 │       ├── cadastrar.dart       # formulário de cadastro de dispositivo
 │       ├── dispositivos.dart    # lista de dispositivos com filtros
 │       ├── conteudo.dart        # conteúdo educativo offline
-│       └── mapa.dart            # tela do mapa (espaço reservado)
-├── imagens/
-│   └── logo.png                 # logotipo do app
-├── android/                     # projeto Android
-├── ios/                         # projeto iOS
+│       └── mapa.dart            # tela de pontos de coleta (lista fixa)
 ├── pubspec.yaml
 └── README.md
 ```
 
+> Este repositório guarda o código-fonte do app (`lib/` e `pubspec.yaml`). As pastas de plataforma (`android/`, `ios/`) geradas pelo Flutter e a imagem `imagens/logo.png` não estão aqui.
+
 ## Pré-requisitos
 
 - **Flutter SDK** (Dart ^3.11.0)
-- **Android Studio** com um emulador Android configurado, ou um celular Android conectado (o projeto também tem a pasta `ios/`)
+- **Android Studio** com um emulador Android configurado, ou um celular Android conectado
 
 ## Como executar
 
@@ -60,6 +61,9 @@ git clone https://github.com/beatrizjoliveira/ecocircuito.git
 
 # Acesse a pasta do projeto
 cd ecocircuito
+
+# Gere as pastas de plataforma (android/ios) e coloque a logo em imagens/logo.png
+flutter create --platforms=android,ios .
 
 # Baixe as dependências
 flutter pub get
